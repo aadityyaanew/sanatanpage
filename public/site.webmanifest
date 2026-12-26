@@ -1,0 +1,17 @@
+{
+  "name": "Sanatan Dharma — sanatanone.in",
+  "short_name": "Sanatan Dharma",
+  "description": "Daily Panchang, 12 Rashi Fal, Bhagavad Gita shlokas, guided Puja, Mantras, Bhajans, Aarti Sangrah & Festival reminders.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFBF4",
+  "theme_color": "#E65100",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/assets/images/app_icon.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RASHIS } from '../data/content';
+
+const panchangFields = [
+  ['Vikram Samvat', '2083'],
+  ['Paksha', 'Shukla Paksha'],
+  ['Tithi', 'Shukla Dwitiya'],
+  ['Nakshatra', 'Purva Ashadha'],
+  ['Yoga', 'Vriddhi'],
+  ['Karana', 'Balava'],
+  ['Sunrise / Sunset', '06:48 AM · 05:42 PM'],
+  ['Abhijit Muhurat', '11:52 AM – 12:38 PM'],
+  ['Rahukaal', '10:30 AM – 12:00 PM'],
+];
+---
+
+<BaseLayout
+  title="Daily Panchang & 12 Rashi Fal — Tithi, Nakshatra, Muhurat | sanatanone.in"
+  description="Read Daily Panchang details including Tithi, Nakshatra, Yoga, Karana, Abhijit Muhurat, Rahukaal, and all 12 Rashi Fal in Hindi and English. Free offline-ready Android app on sanatanone.in."
+  canonicalPath="/panchang"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Panchang</p>
+      <h1>Daily Panchang &amp; 12 Rashi Fal</h1>
+      <p>
+        Track Tithi, Nakshatra, Yoga, Karana, sunrise &amp; sunset, Abhijit Muhurat, and Rahukaal — plus daily, weekly, and monthly predictions for all 12 Rashis in the Sanatan Dharma Android app.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Panchang includes</h2>
+        <p class="section-subtitle">Example layout shown from the app. Download the APK for live daily updates and offline access.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {panchangFields.map(([label, value]) => (
+              <tr>
+                <td>{label}</td>
+                <td><strong>{value}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">All 12 Rashis</h2>
+        <p class="section-subtitle">Choose your Rashi inside the app for daily, weekly, and monthly guidance in Hindi or English.</p>
+      </div>
+
+      <div class="rashi-grid">
+        {RASHIS.map((r) => (
+          <div class="rashi-item">
+            <strong>{r.nameEn} ({r.nameHi})</strong>
+            <span>{r.western} · {r.element}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

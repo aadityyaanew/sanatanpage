@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEVOTIONAL_ITEMS, PUJA_GUIDES } from '../data/content';
+---
+
+<BaseLayout
+  title="Aarti Sangrah, Mantras, Bhajans & Puja Vidhi | sanatanone.in"
+  description="Read Gayatri Mantra, Maha Mrityunjaya Mantra, Om Jai Jagdish Hare Aarti, Achyutam Keshavam Bhajan, and step-by-step morning Puja Vidhi. Listen to devotional audio in the Sanatan Dharma app."
+  canonicalPath="/aarti"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Aarti &amp; Mantras</p>
+      <h1>Aarti, Mantras, Bhajans &amp; Puja Vidhi</h1>
+      <p>
+        Clear Devanagari lyrics, meanings, and simple step-by-step Puja guides. Install the Android app for full collections and built-in audio playback.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        {DEVOTIONAL_ITEMS.map((item) => (
+          <article class="content-article">
+            <span class="article-meta">{item.category} · {item.deity}</span>
+            <h2>{item.titleEn} ({item.titleHi})</h2>
+            <p class="sanskrit-block">{item.lyrics}</p>
+            <p>{item.meaningEn}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Guided Puja Vidhi</h2>
+        <p class="section-subtitle">Simple home worship steps from the Sanatan Dharma app.</p>
+      </div>
+
+      <div class="content-stack">
+        {PUJA_GUIDES.map((guide) => (
+          <article class="content-article">
+            <span class="article-meta">{guide.duration}</span>
+            <h2>{guide.titleEn} ({guide.titleHi})</h2>
+            <p>{guide.descriptionEn}</p>
+            <div class="bilingual-meanings">
+              <div>
+                <strong>Samagri</strong>
+                <ul class="simple-list">
+                  {guide.samagri.map((s) => <li>{s}</li>)}
+                </ul>
+              </div>
+              <div>
+                <strong>Steps</strong>
+                <ol class="simple-list">
+                  {guide.steps.map((step) => <li>{step}</li>)}
+                </ol>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

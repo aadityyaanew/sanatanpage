@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SHLOKAS } from '../data/content';
+---
+
+<BaseLayout
+  title="Bhagavad Gita Shlokas with Hindi & English Meaning | sanatanone.in"
+  description="Read selected Shrimad Bhagavad Gita Sanskrit shlokas with transliteration, Hindi (हिन्दी) and English meanings. Bookmark and share verses in the free Sanatan Dharma Android app."
+  canonicalPath="/gita"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Bhagavad Gita</p>
+      <h1>Bhagavad Gita Shlokas</h1>
+      <p>
+        Timeless Sanskrit shlokas with transliteration and clear Hindi and English meanings. Read daily, save bookmarks, and share on WhatsApp with the Sanatan Dharma app.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        {SHLOKAS.map((s) => (
+          <article class="content-article">
+            <span class="article-meta">Chapter {s.chapter} · Verse {s.verse}</span>
+            <p class="sanskrit-block">{s.sanskrit}</p>
+            <p class="translit">{s.transliteration}</p>
+            <div class="bilingual-meanings">
+              <p>
+                <strong>हिन्दी अर्थ</strong>
+                {s.meaningHi}
+              </p>
+              <p>
+                <strong>English Meaning</strong>
+                {s.meaningEn}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

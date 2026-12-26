@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FESTIVALS } from '../data/content';
+---
+
+<BaseLayout
+  title="Hindu Festival Calendar 2027 — Dates, Tithi & Rituals | sanatanone.in"
+  description="Upcoming Hindu festival dates for 2027 including Makar Sankranti, Vasant Panchami, Maha Shivaratri, and Rama Navami with Tithi, significance, and rituals. Get reminders in the Sanatan Dharma app."
+  canonicalPath="/festivals"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Festivals</p>
+      <h1>Hindu Festivals 2027</h1>
+      <p>
+        Upcoming major festival dates, Tithi details, significance, and simple home rituals. Enable reminders inside the Sanatan Dharma app so you never miss Ekadashi or a festival.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        {FESTIVALS.map((f) => (
+          <article class="content-article">
+            <span class="article-meta">{f.date} · {f.tithi}</span>
+            <h2>{f.nameEn} ({f.nameHi})</h2>
+            <div class="bilingual-meanings">
+              <p>
+                <strong>Significance</strong>
+                {f.significanceEn}
+              </p>
+              <p>
+                <strong>Rituals</strong>
+                {f.ritualsEn}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
