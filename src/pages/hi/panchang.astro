@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RASHIS } from '../../data/content';
+
+const panchangFields = [
+  ['विक्रम संवत', '2083'],
+  ['पक्ष', 'शुक्ल पक्ष'],
+  ['तिथि', 'शुक्ल द्वितीया'],
+  ['नक्षत्र', 'पूर्वाषाढ़ा'],
+  ['योग', 'वृद्धि'],
+  ['करण', 'बालव'],
+  ['सूर्योदय / सूर्यास्त', '06:48 AM · 05:42 PM'],
+  ['अभिजीत मुहूर्त', '11:52 AM – 12:38 PM'],
+  ['राहुकाल', '10:30 AM – 12:00 PM'],
+];
+---
+
+<BaseLayout
+  title="आज का पंचांग और 12 राशिफल — तिथि, नक्षत्र, मुहूर्त | sanatanone.in"
+  description="दैनिक पंचांग की संपूर्ण जानकारी: तिथि, नक्षत्र, योग, करण, अभिजीत मुहूर्त, राहुकाल और सभी 12 राशियों का राशिफल हिन्दी में। SanatanOne ऐप डाउनलोड करें।"
+  canonicalPath="/hi/panchang"
+  lang="hi-IN"
+  alternateEnPath="/panchang"
+  alternateHiPath="/hi/panchang"
+  breadcrumbs={[
+    { name: 'होम', path: '/hi' },
+    { name: 'पंचांग', path: '/hi/panchang' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/hi">होम</a> / पंचांग</p>
+      <h1>दैनिक पंचांग और 12 राशिफल</h1>
+      <p>तिथि, नक्षत्र, योग, करण, सूर्योदय-सूर्यास्त, अभिजीत मुहूर्त और राहुकाल — SanatanOne एंड्रॉइड ऐप में ऑफलाइन भी देखें।</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>तत्व</th>
+              <th>विवरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            {panchangFields.map(([label, value]) => (
+              <tr>
+                <td>{label}</td>
+                <td><strong>{value}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">सभी 12 राशियां</h2>
+        <p class="section-subtitle">अपनी राशि चुनकर विवरण देखें।</p>
+      </div>
+      <div class="rashi-grid">
+        {RASHIS.map((r) => (
+          <a href={`/panchang/${r.key}`} class="rashi-item" style="display: block;">
+            <strong>{r.nameHi} ({r.nameEn})</strong>
+            <span>{r.rulerHi} · {r.western} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

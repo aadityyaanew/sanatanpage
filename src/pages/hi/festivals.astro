@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FESTIVALS } from '../../data/content';
+---
+
+<BaseLayout
+  title="हिन्दू त्योहार 2027 — तिथि व पूजा विधि | sanatanone.in"
+  description="2027 के प्रमुख हिन्दू त्योहार: होली, महाशिवरात्रि, राम नवमी, जन्माष्टमी, गणेश चतुर्थी, दशहरा और दिवाली की तिथि व पूजा विधि।"
+  keywords="हिन्दू त्योहार 2027, होली 2027, महाशिवरात्रि 2027, राम नवमी 2027, जन्माष्टमी 2027, गणेश चतुर्थी 2027, दशहरा 2027, दिवाली 2027 तिथि, एकादशी 2027"
+  canonicalPath="/hi/festivals"
+  lang="hi-IN"
+  alternateEnPath="/festivals"
+  alternateHiPath="/hi/festivals"
+  breadcrumbs={[
+    { name: 'होम', path: '/hi' },
+    { name: 'त्योहार 2027', path: '/hi/festivals' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/hi">होम</a> / त्योहार 2027</p>
+      <h1>प्रमुख हिन्दू त्योहार 2027</h1>
+      <p>तिथि, धार्मिक महत्व और सरल पूजा विधि। त्योहार अलर्ट के लिए SanatanOne ऐप इंस्टॉल करें।</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        {FESTIVALS.map((f) => (
+          <article class="content-article">
+            <span class="article-meta">{f.dateHi} · {f.tithi}</span>
+            <h2><a href={`/festivals/${f.slug}`}>{f.nameHi} ({f.nameEn})</a></h2>
+            <div class="bilingual-meanings">
+              <p>
+                <strong>महत्व</strong>
+                {f.significanceHi}
+              </p>
+              <p>
+                <strong>पूजा विधि</strong>
+                {f.ritualsHi}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

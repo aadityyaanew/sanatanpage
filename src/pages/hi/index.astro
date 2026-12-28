@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_CONFIG } from '../../data/content';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'SanatanOne (SanatanOne ऐप)',
+  operatingSystem: 'Android 8.0+',
+  applicationCategory: 'LifestyleApplication',
+  softwareVersion: APP_CONFIG.fallbackVersion,
+  downloadUrl: APP_CONFIG.fallbackApkUrl,
+  image: `${APP_CONFIG.siteUrl}/icon-512.png`,
+  screenshot: [
+    `${APP_CONFIG.siteUrl}/assets/screenshots/screen_home.webp`,
+    `${APP_CONFIG.siteUrl}/assets/screenshots/screen_japa.webp`,
+    `${APP_CONFIG.siteUrl}/assets/screenshots/screen_status.webp`,
+  ],
+  inLanguage: ['hi-IN', 'en-IN'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  description:
+    'निःशुल्क हिन्दी और अंग्रेजी ऐप: दैनिक पंचांग, 12 राशिफल, भगवद्गीता श्लोक, पूजा विधि, मंत्र, भजन, आरती संग्रह और त्योहार रिमाइंडर।',
+};
+
+const quickLinks = [
+  { href: '/hi/panchang', title: 'पंचांग व राशिफल', subtitle: 'तिथि, नक्षत्र और शुभ मुहूर्त' },
+  { href: '/hi/gita', title: 'भगवद्गीता', subtitle: 'हिन्दी व अंग्रेजी अर्थ सहित श्लोक' },
+  { href: '/hi/aarti', title: 'आरती व मंत्र', subtitle: 'भजन, आरती और पूजा विधि' },
+  { href: '/hi/festivals', title: 'त्योहार 2027', subtitle: 'हिन्दू कैलेंडर और रिमाइंडर' },
+];
+---
+
+<BaseLayout
+  title="SanatanOne ऐप — पंचांग, गीता व आरती | sanatanone.in"
+  description="sanatanone.in से निःशुल्क SanatanOne एंड्रॉइड ऐप डाउनलोड करें। दैनिक पंचांग, 12 राशिफल, भगवद्गीता, आरती, मंत्र और त्योहार अलर्ट।"
+  keywords="SanatanOne ऐप, आज का पंचांग, आज का राशिफल, भगवद्गीता श्लोक, आरती संग्रह, गायत्री मंत्र, महामृत्युंजय मंत्र, पूजा विधि, हिन्दू कैलेंडर 2027, भक्ति ऐप"
+  canonicalPath="/hi"
+  lang="hi-IN"
+  alternateEnPath="/"
+  alternateHiPath="/hi"
+  preloadImage="/assets/screenshots/screen_home.webp"
+  schema={schema}
+>
+  <section class="hero-sanatan">
+    <div class="container hero-split">
+      <div class="hero-copy">
+        <p class="hero-version-pill">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span id="versionBadge">Android APK · v{APP_CONFIG.fallbackVersion}</span>
+        </p>
+
+        <h1 class="hero-title">आपका दैनिक सनातन धर्म साथी</h1>
+
+        <p class="hero-subtitle">
+          दैनिक पंचांग, 12 राशिफल, भगवद्गीता, आरती, 108 जप माला और भक्ति रील्स — एक ही सरल और शांत ऐप में। ऑफलाइन भी उपलब्ध।
+        </p>
+
+        <div class="download-row">
+          <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-dark js-download-btn" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.6 9.48l1.84-3.18a.63.63 0 0 0-1.09-.63l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.63.63 0 0 0-1.09.63L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+            </svg>
+            <span class="badge-copy">
+              <span class="badge-small">निःशुल्क आधिकारिक</span>
+              <span class="badge-big">APK डाउनलोड करें</span>
+            </span>
+          </a>
+          <a href="/download" class="btn btn-outline btn-lg">इंस्टॉल जानकारी</a>
+        </div>
+
+        <p class="hero-micro-note">
+          निःशुल्क · ऑफलाइन उपलब्ध · Android 8.0+ · ऑटो अपडेट्स
+        </p>
+      </div>
+
+      <div class="hero-visual-split">
+        <div class="hero-halo" aria-hidden="true"></div>
+        <div class="hero-phone-stack">
+          <div class="hero-phone-main">
+            <img
+              src="/assets/screenshots/screen_home.webp"
+              alt="SanatanOne ऐप होम स्क्रीन — पंचांग, आरती, रिंगटोन, राशिफल और 108 जप माला"
+              width="540"
+              height="774"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="hero-phone-back" aria-hidden="true">
+            <img
+              src="/assets/screenshots/screen_status.webp"
+              alt=""
+              width="540"
+              height="790"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-links-section" aria-label="मुख्य अनुभाग">
+    <div class="container">
+      <div class="content-links-grid">
+        {quickLinks.map((item) => (
+          <a href={item.href} class="content-link-card">
+            <div class="content-link-body">
+              <span class="content-link-title">{item.title}</span>
+              <span class="content-link-subtitle">{item.subtitle}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mantra-band" aria-label="पवित्र मंत्र">
+    <div class="mantra-track">
+      <div class="mantra-group">
+        <span>ॐ नमः शिवाय</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>ॐ गं गणपतये नमः</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>ॐ हं हनुमंताय नमः</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>ॐ नमो भगवते वासुदेवाय</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>जय श्री राम</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+      </div>
+      <div class="mantra-group" aria-hidden="true">
+        <span>ॐ नमः शिवाय</span>
+        <span class="mantra-sep">✦</span>
+        <span>ॐ गं गणपतये नमः</span>
+        <span class="mantra-sep">✦</span>
+        <span>ॐ हं हनुमंताय नमः</span>
+        <span class="mantra-sep">✦</span>
+        <span>ॐ नमो भगवते वासुदेवाय</span>
+        <span class="mantra-sep">✦</span>
+        <span>जय श्री राम</span>
+        <span class="mantra-sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">SanatanOne ऐप की विशेषताएं</h2>
+        <p class="section-subtitle">दैनिक पूजा, पंचांग और पाठ के लिए ज़रूरी सब कुछ — बिना किसी झंझट के।</p>
+      </div>
+
+      <div class="features-grid">
+        <a href="/hi/panchang" class="feature-card">
+          <div class="feature-visual">
+            <span class="feature-hi-tag">पंचांग व राशिफल</span>
+          </div>
+          <div class="feature-caption">
+            <h3>दैनिक पंचांग</h3>
+            <p>तिथि, नक्षत्र, योग, करण, अभिजीत मुहूर्त, राहुकाल और 12 राशिफल।</p>
+            <span class="feature-link">देखें →</span>
+          </div>
+        </a>
+        <a href="/hi/gita" class="feature-card">
+          <div class="feature-visual feature-visual--saffron">
+            <span class="feature-hi-tag">श्रीमद्भगवद्गीता</span>
+          </div>
+          <div class="feature-caption">
+            <h3>भगवद्गीता</h3>
+            <p>सरल हिन्दी व अंग्रेजी अर्थ सहित संस्कृत श्लोक और बुकमार्क सुविधा।</p>
+            <span class="feature-link">श्लोक पढ़ें →</span>
+          </div>
+        </a>
+        <a href="/hi/aarti" class="feature-card">
+          <div class="feature-visual feature-visual--gold">
+            <span class="feature-hi-tag">आरती, मंत्र व भजन</span>
+          </div>
+          <div class="feature-caption">
+            <h3>आरती व मंत्र</h3>
+            <p>प्रातः पूजा विधि, आरती संग्रह, मंत्र जाप और भजन ऑडियो।</p>
+            <span class="feature-link">आरती देखें →</span>
+          </div>
+        </a>
+        <a href="/hi/festivals" class="feature-card">
+          <div class="feature-visual feature-visual--rose">
+            <span class="feature-hi-tag">व्रत व त्योहार</span>
+          </div>
+          <div class="feature-caption">
+            <h3>त्योहार रिमाइंडर</h3>
+            <p>एकादशी, शिवरात्रि, राम नवमी और सभी प्रमुख त्योहारों के अलर्ट।</p>
+            <span class="feature-link">2027 कैलेंडर →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="preview">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">SanatanOne ऐप की झलक</h2>
+        <p class="section-subtitle">
+          असली ऐप स्क्रीनशॉट — डार्क मोड होम स्क्रीन, 108 रुद्राक्ष जप माला और भक्ति स्टेटस वीडियो।
+        </p>
+      </div>
+
+      <div class="screenshots-grid">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="/assets/screenshots/screen_japa.webp" alt="SanatanOne 108 जप माला काउंटर" width="540" height="685" loading="lazy" decoding="async" />
+          </div>
+          <h3>108 जप माला</h3>
+          <p>रुद्राक्ष माला पर टैप या स्वाइप करके दैनिक जप गिनें।</p>
+        </figure>
+
+        <figure class="shot-card shot-card--featured">
+          <div class="shot-frame">
+            <img src="/assets/screenshots/screen_home.webp" alt="SanatanOne होम स्क्रीन" width="540" height="774" loading="lazy" decoding="async" />
+          </div>
+          <h3>ऑल-इन-वन होम</h3>
+          <p>प्रातः दर्शन, पंचांग, राशिफल, आरती, रिंगटोन और वॉलपेपर एक जगह।</p>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="/assets/screenshots/screen_status.webp" alt="SanatanOne हनुमान भक्ति स्टेटस वीडियो" width="540" height="790" loading="lazy" decoding="async" />
+          </div>
+          <h3>भक्ति रील्स व स्टेटस</h3>
+          <p>भक्ति वीडियो देखें और एक टैप में व्हाट्सएप पर शेयर करें।</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="temple-divider" aria-hidden="true"></div>
+
+  <section class="section section-cream" id="benefits">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">शांत दैनिक भक्ति के लिए निर्मित</h2>
+        <p class="section-subtitle">सरल, शुद्ध और तेज़ — हर सनातनी के लिए निःशुल्क।</p>
+      </div>
+
+      <div class="vip-layout">
+        <div class="shloka-highlight-card">
+          <div class="shloka-card-top">
+            <span>नया संस्करण</span>
+            <span class="release-ver-pill" id="releaseVerPanel">v{APP_CONFIG.fallbackVersion}</span>
+          </div>
+          <blockquote class="shloka-verse">
+            कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />
+            मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
+          </blockquote>
+          <p class="shloka-translation">
+            तुम्हारा अधिकार केवल कर्म करने में है, फल की इच्छा में नहीं। — भगवद्गीता 2.47
+          </p>
+          <div class="shloka-card-foot">
+            <p id="releaseNotesText">बेहतर डार्क मोड, स्मूथ ऑडियो और तेज़ ऑफलाइन लोडिंग।</p>
+          </div>
+        </div>
+
+        <div class="vip-features-grid">
+          <div class="vip-feature-box">
+            <h3>निःशुल्क व शांत</h3>
+            <p>दैनिक पूजा में कोई अनावश्यक झंझट नहीं।</p>
+          </div>
+          <div class="vip-feature-box">
+            <h3>ऑफलाइन उपलब्ध</h3>
+            <p>पंचांग, गीता और बुकमार्क फोन में सेव रहते हैं।</p>
+          </div>
+          <div class="vip-feature-box">
+            <h3>डार्क मोड</h3>
+            <p>सुबह और रात के पाठ के लिए आंखों को आरामदायक।</p>
+          </div>
+          <div class="vip-feature-box">
+            <h3>ऑटो अपडेट्स</h3>
+            <p>नया संस्करण आने पर ऐप में तुरंत सूचना।</p>
+          </div>
+          <div class="vip-feature-box">
+            <h3>हिन्दी व अंग्रेजी</h3>
+            <p>सेटिंग्स से कभी भी भाषा बदलें।</p>
+          </div>
+          <div class="vip-feature-box">
+            <h3>आसान शेयर</h3>
+            <p>एक टैप में व्हाट्सएप पर श्लोक साझा करें।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container faq-container">
+      <div class="section-head">
+        <h2 class="section-title">अक्सर पूछे जाने वाले प्रश्न</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>क्या sanatanone.in से APK इंस्टॉल करना सुरक्षित है?</summary>
+          <p>हाँ, यह SanatanOne एंड्रॉइड ऐप ({APP_CONFIG.packageId}) की आधिकारिक वेबसाइट है।</p>
+        </details>
+        <details class="faq-item">
+          <summary>क्या यह ऐप पूरी तरह निःशुल्क है?</summary>
+          <p>हाँ, यह ऐप सभी भक्तों के लिए बिल्कुल निःशुल्क है।</p>
+        </details>
+        <details class="faq-item">
+          <summary>क्या यह बिना इंटरनेट के चलता है?</summary>
+          <p>हाँ, दैनिक पंचांग, भगवद्गीता श्लोक और बुकमार्क ऑफलाइन भी पढ़े जा सकते हैं।</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

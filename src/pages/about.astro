@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APP_CONFIG } from '../data/content';
+---
+
+<BaseLayout
+  title="About SanatanOne App | sanatanone.in"
+  description="About SanatanOne (sanatanone.in) — a free, calm Hindi & English app for Daily Panchang, Bhagavad Gita, Aarti, and festival alerts."
+  canonicalPath="/about"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / About</p>
+      <h1>About SanatanOne</h1>
+      <p>
+        A quiet, respectful, and reliable digital companion for everyday Hindu spiritual practice in Hindi and English.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        <article class="content-article">
+          <h2>Our Mission</h2>
+          <p>
+            SanatanOne (sanatanone.in) was built to bring essential daily traditions—Panchang, Muhurat timings, Bhagavad Gita wisdom, guided Puja Vidhi, Aarti, Mantras, and Festival reminders—into one fast, clutter-free app that works even offline.
+          </p>
+        </article>
+
+        <article class="content-article">
+          <h2>Design Principles</h2>
+          <ul class="simple-list">
+            <li><strong>Simple &amp; Calm:</strong> No noisy feeds or intrusive distractions during prayer.</li>
+            <li><strong>Bilingual by Default:</strong> Read seamlessly in Hindi (हिन्दी) or English anytime.</li>
+            <li><strong>Offline First:</strong> Panchang, Gita shlokas, and saved bookmarks stay cached on your phone.</li>
+            <li><strong>Direct &amp; Transparent:</strong> Official releases are published directly on sanatanone.in and GitHub Releases.</li>
+          </ul>
+        </article>
+
+        <article class="content-article">
+          <h2>Official Channels</h2>
+          <p>
+            Follow official updates and announcements:
+            <a href={APP_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" style="color: var(--orange); font-weight: 600;">Instagram (@sanatan1one)</a> ·
+            <a href={APP_CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer" style="color: var(--orange); font-weight: 600;">Facebook (sanatan1one)</a> ·
+            <a href={APP_CONFIG.githubReleasesUrl} target="_blank" rel="noopener noreferrer" style="color: var(--orange); font-weight: 600;">GitHub Releases</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

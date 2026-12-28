@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEVOTIONAL_ITEMS, PUJA_GUIDES } from '../../data/content';
+---
+
+<BaseLayout
+  title="आरती संग्रह, मंत्र, भजन और पूजा विधि | sanatanone.in"
+  description="गायत्री मंत्र, महामृत्युंजय मंत्र, ॐ जय जगदीश हरे आरती, अच्युतं केशवं भजन और प्रातः पूजा विधि हिन्दी में पढ़ें।"
+  canonicalPath="/hi/aarti"
+  lang="hi-IN"
+  alternateEnPath="/aarti"
+  alternateHiPath="/hi/aarti"
+  breadcrumbs={[
+    { name: 'होम', path: '/hi' },
+    { name: 'आरती व मंत्र', path: '/hi/aarti' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/hi">होम</a> / आरती व मंत्र</p>
+      <h1>आरती, मंत्र, भजन और पूजा विधि</h1>
+      <p>स्पष्ट देवनागरी बोल, हिन्दी अर्थ और आसान पूजा मार्गदर्शन।</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        {DEVOTIONAL_ITEMS.map((item) => (
+          <article class="content-article">
+            <span class="article-meta">{item.categoryHi} · {item.deity}</span>
+            <h2><a href={`/aarti/${item.slug}`}>{item.titleHi} ({item.titleEn})</a></h2>
+            <p class="sanskrit-block">{item.lyrics}</p>
+            <p>{item.meaningHi}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">सरल पूजा विधि</h2>
+      </div>
+      <div class="content-stack">
+        {PUJA_GUIDES.map((guide) => (
+          <article class="content-article">
+            <span class="article-meta">{guide.duration}</span>
+            <h2>{guide.titleHi} ({guide.titleEn})</h2>
+            <p>{guide.descriptionEn}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

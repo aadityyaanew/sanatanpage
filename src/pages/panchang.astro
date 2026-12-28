@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { RASHIS } from '../data/content';
+import { RASHIS, APP_CONFIG } from '../data/content';
 
 const panchangFields = [
   ['Vikram Samvat', '2083'],
@@ -13,26 +13,46 @@ const panchangFields = [
   ['Abhijit Muhurat', '11:52 AM – 12:38 PM'],
   ['Rahukaal', '10:30 AM – 12:00 PM'],
 ];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '12 Vedic Rashis (Zodiac Signs)',
+  itemListElement: RASHIS.map((r, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${r.nameEn} (${r.nameHi}) — ${r.western}`,
+    url: `${APP_CONFIG.siteUrl}/panchang/${r.key}`,
+  })),
+};
 ---
 
 <BaseLayout
-  title="Daily Panchang & 12 Rashi Fal — Tithi, Nakshatra, Muhurat | sanatanone.in"
-  description="Read Daily Panchang details including Tithi, Nakshatra, Yoga, Karana, Abhijit Muhurat, Rahukaal, and all 12 Rashi Fal in Hindi and English. Free offline-ready Android app on sanatanone.in."
+  title="Daily Panchang & 12 Rashi Fal | sanatanone.in"
+  description="Check Daily Panchang Tithi, Nakshatra, Abhijit Muhurat, Rahukaal & 12 Rashi Fal in Hindi and English. Free offline Android app on sanatanone.in."
+  keywords="Aaj ka Panchang, Daily Panchang, आज का पंचांग, today tithi, nakshatra, Abhijit Muhurat, Rahu Kaal, Choghadiya, Aaj ka Rashifal, 12 Rashi Fal, Hindu calendar 2027"
   canonicalPath="/panchang"
+  alternateEnPath="/panchang"
+  alternateHiPath="/hi/panchang"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Panchang', path: '/panchang' },
+  ]}
+  schema={schema}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a> / Panchang</p>
       <h1>Daily Panchang &amp; 12 Rashi Fal</h1>
       <p>
-        Track Tithi, Nakshatra, Yoga, Karana, sunrise &amp; sunset, Abhijit Muhurat, and Rahukaal — plus daily, weekly, and monthly predictions for all 12 Rashis in the Sanatan Dharma Android app.
+        Track Tithi, Nakshatra, Yoga, Karana, sunrise &amp; sunset, Abhijit Muhurat, and Rahukaal — plus daily, weekly, and monthly predictions for all 12 Rashis in the SanatanOne Android app.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head">
         <h2 class="section-title">What Panchang includes</h2>
         <p class="section-subtitle">Example layout shown from the app. Download the APK for live daily updates and offline access.</p>
       </div>
@@ -58,19 +78,19 @@ const panchangFields = [
     </div>
   </section>
 
-  <section class="section section-muted">
+  <section class="section section-soft">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head">
         <h2 class="section-title">All 12 Rashis</h2>
-        <p class="section-subtitle">Choose your Rashi inside the app for daily, weekly, and monthly guidance in Hindi or English.</p>
+        <p class="section-subtitle">Select any Rashi to view its traits, ruling planet, and daily guidance.</p>
       </div>
 
       <div class="rashi-grid">
         {RASHIS.map((r) => (
-          <div class="rashi-item">
+          <a href={`/panchang/${r.key}`} class="rashi-item">
             <strong>{r.nameEn} ({r.nameHi})</strong>
-            <span>{r.western} · {r.element}</span>
-          </div>
+            <span>{r.western} · {r.element} →</span>
+          </a>
         ))}
       </div>
     </div>

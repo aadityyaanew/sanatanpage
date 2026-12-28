@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FESTIVALS, DEVOTIONAL_ITEMS, APP_CONFIG } from '../../data/content';
+
+export function getStaticPaths() {
+  return FESTIVALS.map((festival) => ({
+    params: { slug: festival.slug },
+    props: { festival },
+  }));
+}
+
+const { festival } = Astro.props;
+const others = FESTIVALS.filter((f) => f.slug !== festival.slug);
+const relatedDevotional = DEVOTIONAL_ITEMS.find((d) => d.slug === festival.relatedDevotionalSlug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${festival.nameEn} (${festival.nameHi}) 2027`,
+  startDate: festival.isoDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  description: festival.significanceEn,
+  location: {
+    '@type': 'Country',
+    name: 'India',
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: 'SanatanOne',
+    url: APP_CONFIG.siteUrl,
+  },
+};
+---
+
+<BaseLayout
+  title={`${festival.nameEn} 2027 Date & Tithi | sanatanone.in`}
+  description={`${festival.nameEn} 2027 is on ${festival.date} (${festival.tithi}). Read significance, puja rituals & set alerts in the SanatanOne app.`}
+  canonicalPath={`/festivals/${festival.slug}`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Festivals', path: '/festivals' },
+    { name: `${festival.nameEn} 2027`, path: `/festivals/${festival.slug}` },
+  ]}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/festivals">Festivals</a> / {festival.nameEn} 2027</p>
+      <h1>{festival.nameEn} 2027 ({festival.nameHi})</h1>
+      <p>{festival.date} · {festival.tithi}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="content-article" style="margin-bottom: 1.75rem;">
+        <span class="article-meta">{festival.date} · {festival.tithi}</span>
+        <div class="bilingual-meanings" style="margin-top: 0.25rem; border-top: none; padding-top: 0;">
+          <p>
+            <strong>Significance</strong>
+            {festival.significanceEn}
+          </p>
+          <p>
+            <strong>महत्व</strong>
+            {festival.significanceHi}
+          </p>
+        </div>
+
+        <div class="bilingual-meanings">
+          <p>
+            <strong>Rituals &amp; Worship</strong>
+            {festival.ritualsEn}
+          </p>
+          <p>
+            <strong>पूजा विधि व परंपराएं</strong>
+            {festival.ritualsHi}
+          </p>
+        </div>
+
+        {relatedDevotional && (
+          <p style="margin: 1.25rem 0 0;">
+            Chant on this day:{' '}
+            <a href={`/aarti/${relatedDevotional.slug}`} class="feature-link">
+              {relatedDevotional.titleEn} ({relatedDevotional.titleHi}) →
+            </a>
+          </p>
+        )}
+      </article>
+
+      <aside class="inline-app-cta" aria-label="Download app for festival reminders">
+        <div class="inline-app-cta-body">
+          <img src="/assets/images/logo_om.webp" alt="" class="inline-app-cta-icon" width="44" height="44" loading="lazy" decoding="async" />
+          <div>
+            <h3>🔔 Never Miss {festival.nameEn} or Ekadashi (App Only)</h3>
+            <p>Get automatic reminders before every fast &amp; festival, plus Puja Vidhi offline — free inside SanatanOne.</p>
+          </div>
+        </div>
+        <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-primary btn-sm js-download-btn" rel="noopener noreferrer">Get Free App</a>
+      </aside>
+
+      <h2 class="section-title section-heading-sm">More 2027 Festivals</h2>
+      <div class="content-links-grid content-links-grid--wide">
+        {others.map((f) => (
+          <a href={`/festivals/${f.slug}`} class="content-link-card">
+            <div class="content-link-body">
+              <span class="content-link-title">{f.nameEn} ({f.nameHi})</span>
+              <span class="content-link-subtitle">{f.date} · {f.tithi}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

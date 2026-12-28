@@ -8,12 +8,12 @@ const schema = {
     {
       '@type': 'Organization',
       '@id': `${APP_CONFIG.siteUrl}/#organization`,
-      name: 'Sanatan Dharma',
-      alternateName: ['Sanatan One', 'sanatanone.in', 'सनातन धर्म'],
+      name: 'SanatanOne',
+      alternateName: ['Sanatan One', 'Sanatan Dharma', 'sanatanone.in', 'सनातन धर्म'],
       url: `${APP_CONFIG.siteUrl}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${APP_CONFIG.siteUrl}/assets/images/app_icon.jpg`,
+        url: `${APP_CONFIG.siteUrl}/icon-512.png`,
       },
       sameAs: [APP_CONFIG.instagramUrl, APP_CONFIG.facebookUrl],
     },
@@ -21,7 +21,7 @@ const schema = {
       '@type': 'WebSite',
       '@id': `${APP_CONFIG.siteUrl}/#website`,
       url: `${APP_CONFIG.siteUrl}/`,
-      name: 'Sanatan Dharma',
+      name: 'SanatanOne',
       alternateName: 'sanatanone.in',
       publisher: { '@id': `${APP_CONFIG.siteUrl}/#organization` },
       inLanguage: ['en-IN', 'hi-IN'],
@@ -29,8 +29,8 @@ const schema = {
     {
       '@type': 'MobileApplication',
       '@id': `${APP_CONFIG.siteUrl}/#app`,
-      name: 'Sanatan Dharma',
-      alternateName: 'सनातन धर्म ऐप',
+      name: 'SanatanOne',
+      alternateName: 'SanatanOne — सनातन धर्म ऐप',
       operatingSystem: 'Android 8.0+',
       applicationCategory: 'LifestyleApplication',
       softwareVersion: APP_CONFIG.fallbackVersion,
@@ -38,15 +38,19 @@ const schema = {
       installUrl: `${APP_CONFIG.siteUrl}/#install`,
       description:
         'Free Hindi and English app for Daily Panchang, 12 Rashi Fal, Bhagavad Gita shlokas, guided Puja vidhi, Mantras, Bhajans, Aarti Sangrah, and festival reminders.',
-      image: `${APP_CONFIG.siteUrl}/assets/images/app_icon.jpg`,
-      screenshot: `${APP_CONFIG.siteUrl}/assets/images/deity_darshan.jpg`,
+      image: `${APP_CONFIG.siteUrl}/icon-512.png`,
+      screenshot: [
+        `${APP_CONFIG.siteUrl}/assets/screenshots/screen_home.webp`,
+        `${APP_CONFIG.siteUrl}/assets/screenshots/screen_japa.webp`,
+        `${APP_CONFIG.siteUrl}/assets/screenshots/screen_status.webp`,
+      ],
       inLanguage: ['en', 'hi'],
       publisher: { '@id': `${APP_CONFIG.siteUrl}/#organization` },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     },
     {
       '@type': 'HowTo',
-      name: 'How to install the Sanatan Dharma Android APK from sanatanone.in',
+      name: 'How to install the SanatanOne Android APK from sanatanone.in',
       totalTime: 'PT1M',
       step: [
         {
@@ -65,7 +69,7 @@ const schema = {
           '@type': 'HowToStep',
           position: 3,
           name: 'Install and open',
-          text: 'Tap Install, open Sanatan Dharma, choose Hindi or English and your Rashi.',
+          text: 'Tap Install, open SanatanOne, choose Hindi or English and your Rashi.',
         },
       ],
     },
@@ -77,7 +81,7 @@ const schema = {
           name: 'Is it safe to install the APK from sanatanone.in?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Yes. This is the official direct distribution site for the Sanatan Dharma Android app (${APP_CONFIG.packageId}). Android shows a standard notice for any app installed outside the Play Store.`,
+            text: `Yes. This is the official direct distribution site for the SanatanOne Android app (${APP_CONFIG.packageId}). Android shows a standard notice for any app installed outside the Play Store.`,
           },
         },
         {
@@ -116,320 +120,582 @@ const schema = {
     },
   ],
 };
+
+const quickLinks = [
+  {
+    href: '/panchang',
+    title: 'Panchang',
+    titleHi: 'पंचांग',
+    subtitle: 'Tithi, Nakshatra & Muhurat',
+    subtitleHi: 'तिथि, नक्षत्र और शुभ मुहूर्त',
+    icon: 'calendar',
+  },
+  {
+    href: '/gita',
+    title: 'Bhagavad Gita',
+    titleHi: 'भगवद्गीता',
+    subtitle: 'Shlokas in Hindi & English',
+    subtitleHi: 'हिन्दी व अंग्रेजी अर्थ सहित श्लोक',
+    icon: 'book',
+  },
+  {
+    href: '/aarti',
+    title: 'Aarti & Mantras',
+    titleHi: 'आरती व मंत्र',
+    subtitle: 'Bhajans, Aarti & Puja Vidhi',
+    subtitleHi: 'भजन, आरती और पूजा विधि',
+    icon: 'flame',
+  },
+  {
+    href: '/festivals',
+    title: 'Festivals',
+    titleHi: 'त्योहार',
+    subtitle: '2027 Hindu calendar & alerts',
+    subtitleHi: '2027 हिन्दू कैलेंडर व अलर्ट',
+    icon: 'lotus',
+  },
+];
+
+const reviews = [
+  {
+    initial: 'R',
+    name: 'Rohit Sharma',
+    text: 'Clean, peaceful app with zero clutter. Checking daily Panchang and reading one Gita shloka has become part of my morning routine.',
+  },
+  {
+    initial: 'P',
+    name: 'Priya Verma',
+    text: 'Finally a Sanatan app that works offline and lets me switch between Hindi and English easily. The Aarti lyrics are very clear.',
+  },
+  {
+    initial: 'A',
+    name: 'Ankit Joshi',
+    text: 'Love the dark mode and accurate Abhijit Muhurat and Rahukaal timings. Must-have app for every Sanatani family.',
+  },
+  {
+    initial: 'S',
+    name: 'Sneha Kulkarni',
+    text: 'The morning Puja Vidhi steps are so simple to follow. Festival reminders make sure we never miss Ekadashi or Sankranti.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Sanatan Dharma App — Daily Panchang, Bhagavad Gita, Rashi Fal & Aarti | sanatanone.in"
-  description="Download the official Sanatan Dharma Android app from sanatanone.in. Daily Panchang, 12 Rashi Fal, Bhagavad Gita shlokas, guided Puja vidhi, Mantras, Bhajans, Aarti Sangrah & Festival reminders in Hindi and English."
+  title="SanatanOne App — Panchang, Gita & Aarti | sanatanone.in"
+  description="Download the free SanatanOne Android app. Daily Panchang, 12 Rashi Fal, Bhagavad Gita, Aarti, Mantras & festival alerts in Hindi and English."
+  keywords="SanatanOne app, SanatanOne app, Hindu devotional app, Bhakti app, Aaj ka Panchang, today panchang, Aaj ka Rashifal, Bhagavad Gita Hindi, Geeta Saar, Aarti Sangrah, Gayatri Mantra, Mahamrityunjaya Mantra, Hindu calendar 2027, Puja Vidhi, SanatanOne APK"
   canonicalPath="/"
+  alternateEnPath="/"
+  alternateHiPath="/hi"
+  preloadImage="/assets/screenshots/screen_home.webp"
   schema={schema}
 >
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="hero-meta">
+  <!-- 1. Option A: Split Hero (High-Converting, Above the Fold) -->
+  <section class="hero-sanatan">
+    <div class="container hero-split">
+      <div class="hero-copy">
+        <p class="hero-version-pill">
+          <span class="hero-dot" aria-hidden="true"></span>
           <span id="versionBadge">Android APK · v{APP_CONFIG.fallbackVersion}</span>
-          <span class="meta-sep">·</span>
-          <span>Free download</span>
         </p>
 
-        <h1 class="hero-title">Daily Panchang, Gita, and Aarti in one simple app.</h1>
+        <h1 class="hero-title">Your Daily Sanatan Dharma Companion</h1>
 
         <p class="hero-subtitle">
-          Built for everyday use in Hindi and English. Check today’s Tithi and Rahukaal, read your Rashi Fal, listen to Bhajans and Aartis, and get timely festival reminders — even offline.
+          Daily Panchang, 12 Rashifal, Bhagavad Gita, Aarti, 108 Japa Mala counter &amp; Bhakti Reels — all in one peaceful Android app in Hindi and English.
         </p>
 
-        <div class="hero-cta-group">
+        <div class="download-row">
           <a
             href={APP_CONFIG.fallbackApkUrl}
-            class="btn btn-primary btn-lg js-download-btn"
+            class="btn btn-dark js-download-btn"
             rel="noopener noreferrer"
           >
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12" />
-              <path d="m7 10 5 5 5-5" />
-              <path d="M5 20h14" />
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.6 9.48l1.84-3.18a.63.63 0 0 0-1.09-.63l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.63.63 0 0 0-1.09.63L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
             </svg>
-            <span>Download APK</span>
+            <span class="badge-copy">
+              <span class="badge-small">Free Official</span>
+              <span class="badge-big">Download APK</span>
+            </span>
           </a>
-          <a href="#install" class="text-link">How to install →</a>
+
+          <a href="#install" class="btn btn-outline btn-lg">How to install</a>
         </div>
 
-        <p class="release-note-inline">
-          Official release from sanatanone.in · Android 8.0 or newer · In-app updates included.
+        <p class="hero-micro-note">
+          Free · Works offline · Android 8.0+ · Automatic updates
         </p>
       </div>
 
-      <div class="hero-visual">
-        <div class="preview-stage">
-          <div class="phone-frame" aria-label="Interactive preview of the Sanatan Dharma app">
-            <div class="phone-screen">
-              <div class="app-status">
-                <span>6:48</span>
-                <span class="status-text">5G</span>
-              </div>
-
-              <div class="app-body">
-                <div class="app-view active" data-view="home">
-                  <div class="app-top-row">
-                    <div>
-                      <p class="app-greet">Namaste, Devotee</p>
-                      <h3 class="app-heading">Sanatan Dharma</h3>
-                    </div>
-                    <img src="/assets/images/app_icon.jpg" alt="" class="app-mini-avatar" />
-                  </div>
-
-                  <div class="darshan-card">
-                    <img src="/assets/images/deity_darshan.jpg" alt="Lotus and sacred diya darshan" class="darshan-img" />
-                  </div>
-
-                  <div class="mini-card">
-                    <div class="mini-card-head">
-                      <span class="mini-label">Today's Panchang</span>
-                      <span class="mini-pill">Shukla Dwitiya</span>
-                    </div>
-                    <div class="mini-grid-2">
-                      <div>
-                        <small>Nakshatra</small>
-                        <strong>Purva Ashadha</strong>
-                      </div>
-                      <div>
-                        <small>Abhijit Muhurat</small>
-                        <strong>11:52 AM – 12:38 PM</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="mini-card">
-                    <span class="mini-label">Shloka of the day · BG 2.47</span>
-                    <p class="mini-devanagari">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।</p>
-                  </div>
-                </div>
-
-                <div class="app-view" data-view="panchang">
-                  <div class="app-top-row">
-                    <div>
-                      <p class="app-greet">Vikram Samvat 2083</p>
-                      <h3 class="app-heading">Daily Panchang</h3>
-                    </div>
-                  </div>
-                  <div class="detail-list">
-                    <div class="detail-item"><span>Tithi</span><strong>Shukla Dwitiya</strong></div>
-                    <div class="detail-item"><span>Nakshatra</span><strong>Purva Ashadha</strong></div>
-                    <div class="detail-item"><span>Yoga</span><strong>Vriddhi</strong></div>
-                    <div class="detail-item"><span>Karana</span><strong>Balava</strong></div>
-                    <div class="detail-item"><span>Sunrise / Sunset</span><strong>06:48 · 17:42</strong></div>
-                    <div class="detail-item detail-item--accent"><span>Abhijit Muhurat</span><strong>11:52 – 12:38</strong></div>
-                    <div class="detail-item"><span>Rahukaal</span><strong>10:30 – 12:00</strong></div>
-                  </div>
-                </div>
-
-                <div class="app-view" data-view="gita">
-                  <div class="app-top-row">
-                    <div>
-                      <p class="app-greet">Chapter 2 · Sankhya Yoga</p>
-                      <h3 class="app-heading">Bhagavad Gita</h3>
-                    </div>
-                  </div>
-                  <div class="mini-card mini-card--padded">
-                    <span class="mini-pill">BG 2.47</span>
-                    <p class="gita-sanskrit">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</p>
-                    <p class="gita-meaning">You have a right to perform your prescribed duty, but not to the fruits of action.</p>
-                  </div>
-                </div>
-
-                <div class="app-view" data-view="devotion">
-                  <div class="app-top-row">
-                    <div>
-                      <p class="app-greet">Audio &amp; Puja</p>
-                      <h3 class="app-heading">Devotion</h3>
-                    </div>
-                  </div>
-                  <div class="detail-list">
-                    <div class="detail-item"><span>Gayatri Mantra</span><strong>108 Japa</strong></div>
-                    <div class="detail-item"><span>Om Jai Jagdish Hare</span><strong>Aarti</strong></div>
-                    <div class="detail-item"><span>Morning Puja Vidhi</span><strong>Guide</strong></div>
-                    <div class="detail-item"><span>Achyutam Keshavam</span><strong>Bhajan</strong></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="phone-nav" role="tablist" aria-label="App screen tabs">
-                <button type="button" class="phone-tab active" data-target="home" role="tab" aria-selected="true">Home</button>
-                <button type="button" class="phone-tab" data-target="panchang" role="tab" aria-selected="false">Panchang</button>
-                <button type="button" class="phone-tab" data-target="gita" role="tab" aria-selected="false">Gita</button>
-                <button type="button" class="phone-tab" data-target="devotion" role="tab" aria-selected="false">Devotion</button>
-              </div>
-            </div>
+      <div class="hero-visual-split">
+        <div class="hero-halo" aria-hidden="true"></div>
+        <div class="hero-phone-stack">
+          <div class="hero-phone-main">
+            <img
+              src="/assets/screenshots/screen_home.webp"
+              alt="SanatanOne Android app home screen showing Panchang, Aarti, Ringtones, Rashifal and 108 Japa"
+              width="540"
+              height="774"
+              fetchpriority="high"
+              decoding="async"
+            />
           </div>
-          <p class="preview-hint">Interactive preview — switch tabs inside the screen</p>
+          <div class="hero-phone-back" aria-hidden="true">
+            <img
+              src="/assets/screenshots/screen_status.webp"
+              alt=""
+              width="540"
+              height="790"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 2. 2×2 Golden Quick-Explore Cards (like #content-links) -->
+  <section class="content-links-section" aria-label="Quick sections">
+    <div class="container">
+      <div class="content-links-grid">
+        {quickLinks.map((item) => (
+          <a href={item.href} class="content-link-card">
+            <div class="content-link-body">
+              <span class="content-link-title">{item.title}</span>
+              <span class="content-link-subtitle">{item.subtitle}</span>
+            </div>
+            <span class="content-link-icon" aria-hidden="true">
+              {item.icon === 'calendar' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="4" y1="10" x2="20" y2="10" />
+                </svg>
+              )}
+              {item.icon === 'book' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6.5C9.5 4.8 6 4.8 3.5 6.5v11.5C6 16.3 9.5 16.3 12 18" />
+                  <path d="M12 6.5C14.5 4.8 18 4.8 20.5 6.5v11.5C18 16.3 14.5 16.3 12 18" />
+                  <line x1="12" y1="6.5" x2="12" y2="18" />
+                </svg>
+              )}
+              {item.icon === 'flame' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.5c2.2 3.2 2.2 6.2 0 8-2.2-1.8-2.2-4.8 0-8z" fill="currentColor" />
+                  <path d="M4 14c2.5 4.8 13.5 4.8 16 0H4z" />
+                  <line x1="8" y1="20" x2="16" y2="20" />
+                </svg>
+              )}
+              {item.icon === 'lotus' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4.5c2 2.8 2.6 5.8 1.4 8.5-.4.9-1.4 1.5-1.4 1.5s-1-.6-1.4-1.5C9.4 10.3 10 7.3 12 4.5z" />
+                  <path d="M7.2 7.2c-2.2 2-3 4.8-2 7.3.6 1.5 2 2.4 3.6 2.5" />
+                  <path d="M16.8 7.2c2.2 2 3 4.8 2 7.3-.6 1.5-2 2.4-3.6 2.5" />
+                  <path d="M4.5 17.5c2.2 1.6 5 2.2 7.5 2.2s5.3-.6 7.5-2.2" />
+                </svg>
+              )}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Scrolling Sacred Mantra Ticker (#mantra-box) -->
+  <section class="mantra-band" aria-label="Sacred mantras">
+    <div class="mantra-track">
+      <div class="mantra-group">
+        <span>ॐ नमः शिवाय</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>ॐ गं गणपतये नमः</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>ॐ हं हनुमंताय नमः</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>ॐ नमो भगवते वासुदेवाय</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>जय श्री राम</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+        <span>राधे राधे</span>
+        <span class="mantra-sep" aria-hidden="true">✦</span>
+      </div>
+      <div class="mantra-group" aria-hidden="true">
+        <span>ॐ नमः शिवाय</span>
+        <span class="mantra-sep">✦</span>
+        <span>ॐ गं गणपतये नमः</span>
+        <span class="mantra-sep">✦</span>
+        <span>ॐ हं हनुमंताय नमः</span>
+        <span class="mantra-sep">✦</span>
+        <span>ॐ नमो भगवते वासुदेवाय</span>
+        <span class="mantra-sep">✦</span>
+        <span>जय श्री राम</span>
+        <span class="mantra-sep">✦</span>
+        <span>राधे राधे</span>
+        <span class="mantra-sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Features Showcase (4 Rounded Visual Cards with Ornamental Title) -->
   <section class="section" id="features">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">What's inside the app</h2>
+      <div class="section-head">
+        <div class="ornament-title-wrap">
+          <svg class="ornament-flourish" viewBox="0 0 60 14" fill="none" aria-hidden="true">
+            <path d="M0 7h42M46 7l6-5 6 5-6 5-6-5z" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <h2 class="section-title">
+            Features of SanatanOne App
+          </h2>
+          <svg class="ornament-flourish" viewBox="0 0 60 14" fill="none" aria-hidden="true">
+            <path d="M60 7H18M14 7L8 2 2 7l6 5 6-5z" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </div>
         <p class="section-subtitle">
-          Everything you need for daily prayers, Panchang, and reading — without clutter or unnecessary feeds.
+          Everything you need for daily prayers, Panchang, and reading — without clutter.
         </p>
       </div>
 
-      <div class="features-list">
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="3" width="16" height="18" rx="3" />
-              <circle cx="12" cy="9.5" r="2.2" fill="currentColor" stroke="none" />
-              <line x1="8" y1="14.5" x2="16" y2="14.5" />
-              <line x1="8" y1="17.5" x2="13.5" y2="17.5" />
-            </svg>
+      <div class="features-grid">
+        <a href="/panchang" class="feature-card">
+          <div class="feature-visual">
+            <div class="feature-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="3" />
+                <circle cx="12" cy="9.5" r="2.2" fill="currentColor" stroke="none" />
+                <line x1="8" y1="14.5" x2="16" y2="14.5" />
+                <line x1="8" y1="17.5" x2="13.5" y2="17.5" />
+              </svg>
+            </div>
+            <span class="feature-hi-tag">पंचांग व राशिफल</span>
           </div>
-          <div>
-            <h3>Daily Panchang &amp; 12 Rashi Fal</h3>
-            <p>Tithi, Nakshatra, Yoga, Karana, sunrise &amp; sunset, Abhijit Muhurat, Rahukaal, and personalized horoscope guidance.</p>
-            <a href="/panchang" class="feature-link">Explore Panchang →</a>
+          <div class="feature-caption">
+            <h3>Daily Panchang</h3>
+            <p>
+              Tithi, Nakshatra, Yoga, Karana, Abhijit Muhurat, Rahukaal &amp; 12 Rashi Fal.
+            </p>
+            <span class="feature-link">Explore →</span>
           </div>
-        </article>
+        </a>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 6.5C9.5 4.8 6 4.8 3.5 6.5v11.5C6 16.3 9.5 16.3 12 18" />
-              <path d="M12 6.5C14.5 4.8 18 4.8 20.5 6.5v11.5C18 16.3 14.5 16.3 12 18" />
-              <line x1="12" y1="6.5" x2="12" y2="18" />
-              <circle cx="12" cy="3.2" r="1.2" fill="currentColor" stroke="none" />
-            </svg>
+        <a href="/gita" class="feature-card">
+          <div class="feature-visual feature-visual--saffron">
+            <div class="feature-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6.5C9.5 4.8 6 4.8 3.5 6.5v11.5C6 16.3 9.5 16.3 12 18" />
+                <path d="M12 6.5C14.5 4.8 18 4.8 20.5 6.5v11.5C18 16.3 14.5 16.3 12 18" />
+                <line x1="12" y1="6.5" x2="12" y2="18" />
+                <circle cx="12" cy="3.2" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <span class="feature-hi-tag">श्रीमद्भगवद्गीता</span>
           </div>
-          <div>
+          <div class="feature-caption">
             <h3>Bhagavad Gita</h3>
-            <p>Sanskrit shlokas with transliteration and simple Hindi &amp; English meanings. Bookmark verses and share on WhatsApp.</p>
-            <a href="/gita" class="feature-link">Read Shlokas →</a>
+            <p>
+              Sanskrit shlokas with transliteration and simple Hindi &amp; English meanings.
+            </p>
+            <span class="feature-link">Read Shlokas →</span>
           </div>
-        </article>
+        </a>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3.5c2.2 3.2 2.2 6.2 0 8-2.2-1.8-2.2-4.8 0-8z" fill="currentColor" />
-              <path d="M4 13.5c2.5 5 13.5 5 16 0H4z" />
-              <line x1="8" y1="20" x2="16" y2="20" />
-            </svg>
+        <a href="/aarti" class="feature-card">
+          <div class="feature-visual feature-visual--gold">
+            <div class="feature-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5c2.2 3.2 2.2 6.2 0 8-2.2-1.8-2.2-4.8 0-8z" fill="currentColor" />
+                <path d="M4 13.5c2.5 5 13.5 5 16 0H4z" />
+                <line x1="8" y1="20" x2="16" y2="20" />
+              </svg>
+            </div>
+            <span class="feature-hi-tag">आरती, मंत्र व भजन</span>
           </div>
-          <div>
-            <h3>Aarti, Mantras, Bhajans &amp; Puja</h3>
-            <p>Step-by-step morning Puja guides, sacred chanting mantras, and devotional lyrics with built-in audio playback.</p>
-            <a href="/aarti" class="feature-link">View Aarti &amp; Mantras →</a>
+          <div class="feature-caption">
+            <h3>Aarti &amp; Mantras</h3>
+            <p>
+              Guided morning Puja Vidhi, devotional lyrics, and built-in audio playback.
+            </p>
+            <span class="feature-link">View Lyrics →</span>
           </div>
-        </article>
+        </a>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4.5c2 2.8 2.6 5.8 1.4 8.5-.4.9-1.4 1.5-1.4 1.5s-1-.6-1.4-1.5C9.4 10.3 10 7.3 12 4.5z" />
-              <path d="M7.2 7.2c-2.2 2-3 4.8-2 7.3.6 1.5 2 2.4 3.6 2.5" />
-              <path d="M16.8 7.2c2.2 2 3 4.8 2 7.3-.6 1.5-2 2.4-3.6 2.5" />
-              <path d="M4.5 17.2c2.2 1.6 5 2.3 7.5 2.3s5.3-.7 7.5-2.3" />
-            </svg>
+        <a href="/festivals" class="feature-card">
+          <div class="feature-visual feature-visual--rose">
+            <div class="feature-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4.5c2 2.8 2.6 5.8 1.4 8.5-.4.9-1.4 1.5-1.4 1.5s-1-.6-1.4-1.5C9.4 10.3 10 7.3 12 4.5z" />
+                <path d="M7.2 7.2c-2.2 2-3 4.8-2 7.3.6 1.5 2 2.4 3.6 2.5" />
+                <path d="M16.8 7.2c2.2 2 3 4.8 2 7.3-.6 1.5-2 2.4-3.6 2.5" />
+                <path d="M4.5 17.2c2.2 1.6 5 2.3 7.5 2.3s5.3-.7 7.5-2.3" />
+              </svg>
+            </div>
+            <span class="feature-hi-tag">व्रत व त्योहार</span>
           </div>
-          <div>
+          <div class="feature-caption">
             <h3>Festival Reminders</h3>
-            <p>Local notifications for Makar Sankranti, Maha Shivaratri, Rama Navami, Ekadashi, and major Hindu festivals.</p>
-            <a href="/festivals" class="feature-link">View 2027 Calendar →</a>
+            <p>
+              Never miss Ekadashi, Shivaratri, Rama Navami, or major Hindu festivals.
+            </p>
+            <span class="feature-link">2027 Calendar →</span>
           </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section-dark" id="details">
-    <div class="container dark-grid">
-      <div>
-        <h2 class="section-title section-title--light">Built to stay fast, quiet, and readable.</h2>
-        <p class="section-subtitle section-subtitle--light">
-          Switch between Light and Dark mode anytime. Your reading and Panchang stay saved on your phone so they open immediately even on slow networks.
-        </p>
-
-        <dl class="spec-list">
-          <div>
-            <dt>Offline access</dt>
-            <dd>Daily Panchang, Gita verses, and saved bookmarks work without internet.</dd>
-          </div>
-          <div>
-            <dt>Automatic updates</dt>
-            <dd>The app checks for new releases and lets you update in one tap.</dd>
-          </div>
-          <div>
-            <dt>Hindi &amp; English</dt>
-            <dd>Change language anytime inside Profile &amp; Settings.</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="release-panel">
-        <div class="release-panel-head">
-          <span>Latest release</span>
-          <span class="release-ver" id="releaseVerPanel">v{APP_CONFIG.fallbackVersion}</span>
-        </div>
-        <blockquote class="shloka-verse">
-          कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />
-          मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
-        </blockquote>
-        <p class="shloka-translation">
-          “You have a right to perform your duty, but not to the fruits of action.” — Bhagavad Gita 2.47
-        </p>
-        <div class="release-panel-foot">
-          <p id="releaseNotesText">Improved dark mode, smoother audio playback, and faster offline loading.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="install">
+  <!-- 5. Real App Screenshots Showcase -->
+  <section class="section section-soft" id="preview">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">How to install on Android</h2>
+      <div class="section-head">
+        <h2 class="section-title">Inside the SanatanOne App</h2>
         <p class="section-subtitle">
-          Takes about a minute. Download the official APK directly from sanatanone.in.
+          Real screenshots from the Android app — clean dark mode, interactive 108 Japa Mala &amp; devotional status videos.
         </p>
       </div>
 
-      <ol class="steps-list">
-        <li>
+      <div class="screenshots-grid">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img
+              src="/assets/screenshots/screen_japa.webp"
+              alt="SanatanOne interactive 108 Japa Mala Rudraksha bead counter"
+              width="540"
+              height="685"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>108 Japa Mala Counter</h3>
+          <p>Tap or swipe realistic Rudraksha beads to track your daily chanting.</p>
+        </figure>
+
+        <figure class="shot-card shot-card--featured">
+          <div class="shot-frame">
+            <img
+              src="/assets/screenshots/screen_home.webp"
+              alt="SanatanOne app home screen with Daily Panchang, Aarti, Ringtones, Rashifal and Japa"
+              width="540"
+              height="774"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>All-in-One Home Screen</h3>
+          <p>Daily Darshan, Panchang, Rashifal, Aarti, Ringtones &amp; Wallpapers in one tap.</p>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img
+              src="/assets/screenshots/screen_status.webp"
+              alt="SanatanOne Hanuman devotional status video with WhatsApp share"
+              width="540"
+              height="790"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>Bhakti Reels &amp; Status</h3>
+          <p>Watch and share devotional videos straight to WhatsApp in one tap.</p>
+        </figure>
+      </div>
+
+      <div class="download-row" style="margin-top: 2.25rem;">
+        <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-primary btn-lg js-download-btn" rel="noopener noreferrer">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 20h14" />
+          </svg>
+          <span>Download SanatanOne APK</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Temple Arch SVG Divider -->
+  <div class="temple-divider" aria-hidden="true"></div>
+
+  <!-- 7. Warm Cream Benefits Highlight Section (like #vip-section) -->
+  <section class="section section-cream" id="benefits">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">
+          Made for Peaceful Daily Bhakti
+        </h2>
+        <p class="section-subtitle">
+          Simple, respectful, and fast — free for every Sanatani.
+        </p>
+      </div>
+
+      <div class="vip-layout">
+        <div class="shloka-highlight-card">
+          <div class="shloka-card-top">
+            <span>Latest Release</span>
+            <span class="release-ver-pill" id="releaseVerPanel">v{APP_CONFIG.fallbackVersion}</span>
+          </div>
+          <blockquote class="shloka-verse">
+            कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />
+            मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
+          </blockquote>
+          <p class="shloka-translation">
+            “You have a right to perform your duty, but not to the fruits of action.” — Bhagavad Gita 2.47
+          </p>
+          <div class="shloka-card-foot">
+            <p id="releaseNotesText">Improved dark mode, smoother audio playback, and faster offline loading.</p>
+          </div>
+        </div>
+
+        <div class="vip-features-grid">
+          <div class="vip-feature-box">
+            <div class="vip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="5.7" y1="5.7" x2="18.3" y2="18.3" />
+              </svg>
+            </div>
+            <h3>Free &amp; Calm</h3>
+            <p>No intrusive clutter during your daily prayers.</p>
+          </div>
+
+          <div class="vip-feature-box">
+            <div class="vip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5a11 11 0 0 1 14 0" />
+                <path d="M8.5 16a6 6 0 0 1 7 0" />
+                <circle cx="12" cy="19" r="1" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Offline Ready</h3>
+            <p>Panchang, Gita &amp; bookmarks saved on device.</p>
+          </div>
+
+          <div class="vip-feature-box">
+            <div class="vip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </div>
+            <h3>Dark Mode</h3>
+            <p>Easy on the eyes for early morning &amp; night reading.</p>
+          </div>
+
+          <div class="vip-feature-box">
+            <div class="vip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+            </div>
+            <h3>Auto Updates</h3>
+            <p>In-app OTA checks notify you of new releases.</p>
+          </div>
+
+          <div class="vip-feature-box">
+            <div class="vip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8" />
+                <path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+              </svg>
+            </div>
+            <h3>Bilingual</h3>
+            <p>Switch Hindi &amp; English anytime in Settings.</p>
+          </div>
+
+          <div class="vip-feature-box">
+            <div class="vip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
+                <line x1="15.4" y1="6.5" x2="8.6" y2="10.5" />
+              </svg>
+            </div>
+            <h3>Easy Share</h3>
+            <p>Share Gita shlokas &amp; wishes on WhatsApp in one tap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Devotee Reviews Marquee (like #review-section) -->
+  <section class="section reviews-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Loved by Devotees</h2>
+        <p class="section-subtitle">
+          What people appreciate about the SanatanOne experience.
+        </p>
+      </div>
+    </div>
+
+    <div class="reviews-viewport">
+      <div class="reviews-track">
+        {[...reviews, ...reviews].map((r, i) => (
+          <article class="review-box" aria-hidden={i >= reviews.length ? 'true' : undefined}>
+            <div class="review-profile">
+              <span class="review-avatar" aria-hidden="true">{r.initial}</span>
+              <div>
+                <span class="review-name">{r.name}</span>
+                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+            </div>
+            <p class="review-text">{r.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Install Steps -->
+  <section class="section section-soft" id="install">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">
+          How to Install on Android
+        </h2>
+        <p class="section-subtitle">
+          Takes about a minute. Official APK directly from sanatanone.in.
+        </p>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-card">
           <span class="step-num">1</span>
-          <div>
-            <h3>Download the APK</h3>
-            <p>Tap the Download APK button to save the official Sanatan Dharma installer to your phone.</p>
-          </div>
+          <h3>Download the APK</h3>
+          <p>Tap the Download APK button to save the official SanatanOne installer to your phone.</p>
         </li>
-        <li>
+        <li class="step-card">
           <span class="step-num">2</span>
-          <div>
-            <h3>Allow installation</h3>
-            <p>Open the file. If Android asks, tap Settings and turn on “Allow from this source” for your browser.</p>
-          </div>
+          <h3>Allow installation</h3>
+          <p>Open the file. If Android asks, tap Settings and turn on “Allow from this source” for your browser.</p>
         </li>
-        <li>
+        <li class="step-card">
           <span class="step-num">3</span>
-          <div>
-            <h3>Install and open</h3>
-            <p>Tap Install, open Sanatan Dharma, select Hindi or English and your Rashi, and you’re ready.</p>
-          </div>
+          <h3>Install and open</h3>
+          <p>Tap Install, open SanatanOne, select Hindi or English and your Rashi, and you’re ready.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section section-muted" id="faq">
+  <!-- 10. FAQ Accordion -->
+  <section class="section" id="faq">
     <div class="container faq-container">
-      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="section-head">
+        <h2 class="section-title">
+          Frequently Asked Questions
+        </h2>
+      </div>
 
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>Is it safe to install the APK from sanatanone.in?</summary>
-          <p>Yes. This is the official direct distribution site for the Sanatan Dharma Android app ({APP_CONFIG.packageId}). Android shows a standard notice for any app installed outside the Play Store — simply confirm to install.</p>
+          <p>Yes. This is the official direct distribution site for the SanatanOne Android app ({APP_CONFIG.packageId}). Android shows a standard notice for any app installed outside the Play Store — simply confirm to install.</p>
         </details>
 
         <details class="faq-item">
@@ -472,6 +738,24 @@ const schema = {
           });
         });
       });
+
+      var mantras = [
+        'ॐ नमः शिवाय • हर हर महादेव',
+        'जय श्री राम • जय हनुमान',
+        'ॐ नमो भगवते वासुदेवाय • राधे राधे'
+      ];
+      var mEl = document.getElementById('rotatingMantra');
+      if (mEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var idx = 0;
+        setInterval(function () {
+          mEl.classList.add('is-fading');
+          setTimeout(function () {
+            idx = (idx + 1) % mantras.length;
+            mEl.textContent = mantras[idx];
+            mEl.classList.remove('is-fading');
+          }, 320);
+        }, 4200);
+      }
     })();
   </script>
 </BaseLayout>

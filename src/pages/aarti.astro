@@ -1,12 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { DEVOTIONAL_ITEMS, PUJA_GUIDES } from '../data/content';
+import { DEVOTIONAL_ITEMS, PUJA_GUIDES, APP_CONFIG } from '../data/content';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Aarti, Mantras & Bhajans',
+  itemListElement: DEVOTIONAL_ITEMS.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${item.titleEn} (${item.titleHi})`,
+    url: `${APP_CONFIG.siteUrl}/aarti/${item.slug}`,
+  })),
+};
 ---
 
 <BaseLayout
-  title="Aarti Sangrah, Mantras, Bhajans & Puja Vidhi | sanatanone.in"
-  description="Read Gayatri Mantra, Maha Mrityunjaya Mantra, Om Jai Jagdish Hare Aarti, Achyutam Keshavam Bhajan, and step-by-step morning Puja Vidhi. Listen to devotional audio in the Sanatan Dharma app."
+  title="Aarti, Mantras, Bhajans & Puja Vidhi | sanatanone.in"
+  description="Read Gayatri Mantra, Maha Mrityunjaya Mantra, Om Jai Jagdish Hare Aarti & morning Puja Vidhi with clear lyrics in Hindi and English."
+  keywords="Hanuman Chalisa lyrics, Aarti Sangrah, Gayatri Mantra lyrics in Hindi, Mahamrityunjaya Mantra, Om Jai Jagdish Hare lyrics, Achyutam Keshavam, morning bhajan lyrics, Puja Vidhi, Hindu mantras 108 times"
   canonicalPath="/aarti"
+  alternateEnPath="/aarti"
+  alternateHiPath="/hi/aarti"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Aarti & Mantras', path: '/aarti' },
+  ]}
+  schema={schema}
 >
   <section class="page-hero">
     <div class="container">
@@ -24,20 +44,23 @@ import { DEVOTIONAL_ITEMS, PUJA_GUIDES } from '../data/content';
         {DEVOTIONAL_ITEMS.map((item) => (
           <article class="content-article">
             <span class="article-meta">{item.category} · {item.deity}</span>
-            <h2>{item.titleEn} ({item.titleHi})</h2>
+            <h2><a href={`/aarti/${item.slug}`}>{item.titleEn} ({item.titleHi})</a></h2>
             <p class="sanskrit-block">{item.lyrics}</p>
             <p>{item.meaningEn}</p>
+            <p style="margin: 0.75rem 0 0;">
+              <a href={`/aarti/${item.slug}`} class="feature-link">Open full lyrics &amp; meaning →</a>
+            </p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section-muted">
+  <section class="section section-soft">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head">
         <h2 class="section-title">Guided Puja Vidhi</h2>
-        <p class="section-subtitle">Simple home worship steps from the Sanatan Dharma app.</p>
+        <p class="section-subtitle">Simple home worship steps from the SanatanOne app.</p>
       </div>
 
       <div class="content-stack">

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | SanatanOne — sanatanone.in"
+  description="The page you requested could not be found on sanatanone.in. Browse Daily Panchang, Bhagavad Gita, Aarti & Mantras, or download the SanatanOne app."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container" style="text-align: center;">
+      <p class="breadcrumb"><a href="/">Home</a> / 404</p>
+      <h1>Page not found</h1>
+      <p style="margin-inline: auto;">
+        We couldn’t find the page you were looking for. Explore our main sections below.
+      </p>
+      <div class="download-row" style="margin-top: 1.75rem;">
+        <a href="/" class="btn btn-primary btn-lg">Go to Home</a>
+        <a href="/panchang" class="btn btn-outline btn-lg">Panchang</a>
+        <a href="/gita" class="btn btn-outline btn-lg">Gita</a>
+        <a href="/aarti" class="btn btn-outline btn-lg">Aarti &amp; Mantras</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

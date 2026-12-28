@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APP_CONFIG } from '../data/content';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SanatanOne',
+  operatingSystem: 'Android 8.0+',
+  applicationCategory: 'LifestyleApplication',
+  softwareVersion: APP_CONFIG.fallbackVersion,
+  downloadUrl: APP_CONFIG.fallbackApkUrl,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'SanatanOne',
+    url: APP_CONFIG.siteUrl,
+  },
+};
+---
+
+<BaseLayout
+  title={`Download SanatanOne APK v${APP_CONFIG.fallbackVersion} for Android | sanatanone.in`}
+  description="Download the official, safe, and free SanatanOne Android APK from sanatanone.in. Daily Panchang, 12 Rashi Fal, Bhagavad Gita, Aarti Sangrah, and offline support."
+  canonicalPath="/download"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Download APK', path: '/download' },
+  ]}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Download APK</p>
+      <h1>Download SanatanOne Android APK</h1>
+      <p>
+        Official direct release hosted from sanatanone.in and GitHub Releases. Free, lightweight, offline-ready, and includes automatic in-app OTA update notifications.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-article" style="margin-bottom: 1.5rem;">
+        <span class="article-meta" id="downloadPageVersion">v{APP_CONFIG.fallbackVersion}</span>
+        <h2>Official Release Details</h2>
+        <div class="table-wrap" style="margin-top: 1rem;">
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <td>App Name</td>
+                <td><strong>SanatanOne</strong></td>
+              </tr>
+              <tr>
+                <td>Package ID</td>
+                <td><code>{APP_CONFIG.packageId}</code></td>
+              </tr>
+              <tr>
+                <td>Operating System</td>
+                <td><strong>Android 8.0 or newer</strong></td>
+              </tr>
+              <tr>
+                <td>Languages</td>
+                <td><strong>Hindi (हिन्दी) &amp; English</strong></td>
+              </tr>
+              <tr>
+                <td>Price</td>
+                <td><strong>100% Free</strong></td>
+              </tr>
+              <tr>
+                <td>Updates</td>
+                <td><strong>Built-in Over-the-Air (OTA) update checker</strong></td>
+              </tr>
+              <tr>
+                <td>Release Archive</td>
+                <td>
+                  <a href={APP_CONFIG.githubReleasesUrl} target="_blank" rel="noopener noreferrer" style="color: var(--orange); font-weight: 600;">
+                    View on GitHub Releases →
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="download-row" style="justify-content: flex-start; margin-top: 1.5rem;">
+          <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-primary btn-lg js-download-btn" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            <span>Download Latest APK</span>
+          </a>
+        </div>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-num">1</span>
+          <h3>Download the APK</h3>
+          <p>Tap Download Latest APK to save the signed installer to your Android device.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">2</span>
+          <h3>Allow installation</h3>
+          <p>Open the downloaded file. If prompted, enable “Allow from this source” for your browser.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">3</span>
+          <h3>Install &amp; start daily practice</h3>
+          <p>Tap Install, select Hindi or English and your Rashi, and enjoy offline access.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

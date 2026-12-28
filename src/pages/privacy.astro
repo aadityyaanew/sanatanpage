@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy | SanatanOne — sanatanone.in"
+  description="Read the privacy policy for the SanatanOne Android app and sanatanone.in website. We respect devotee privacy and keep data minimal."
+  canonicalPath="/privacy"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Privacy Policy</p>
+      <h1>Privacy Policy</h1>
+      <p>
+        Effective date: 2026 · Applies to sanatanone.in and the SanatanOne Android app.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        <article class="content-article">
+          <h2>Information We Store</h2>
+          <p>
+            Your language preference, selected Rashi, bookmarks, and theme settings are stored locally on your device so the app works quickly and offline.
+          </p>
+        </article>
+
+        <article class="content-article">
+          <h2>App Update Checks</h2>
+          <p>
+            Both the website and Android app check a public read-only version endpoint hosted on Supabase to show the latest official APK version and release notes. No personal files or contacts are read or transmitted during this check.
+          </p>
+        </article>
+
+        <article class="content-article">
+          <h2>Third-Party Links</h2>
+          <p>
+            Our website links to official APK releases on GitHub and our social media pages (Instagram and Facebook). Please review those platforms' own privacy policies when visiting them.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

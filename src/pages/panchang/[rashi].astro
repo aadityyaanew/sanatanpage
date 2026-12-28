@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RASHIS, APP_CONFIG } from '../../data/content';
+
+export function getStaticPaths() {
+  return RASHIS.map((rashi) => ({
+    params: { rashi: rashi.key },
+    props: { rashi },
+  }));
+}
+
+const { rashi } = Astro.props;
+const otherRashis = RASHIS.filter((r) => r.key !== rashi.key);
+
+const details = [
+  ['Vedic Name', `${rashi.nameEn} (${rashi.nameHi})`],
+  ['Western Equivalent', rashi.western],
+  ['Ruling Planet', `${rashi.ruler} · ${rashi.rulerHi}`],
+  ['Element (Tatva)', rashi.element],
+  ['Lucky Day', rashi.luckyDay],
+  ['Lucky Colors', rashi.luckyColor],
+];
+---
+
+<BaseLayout
+  title={`${rashi.nameEn} (${rashi.nameHi}) Rashi Fal | sanatanone.in`}
+  description={`Daily ${rashi.nameEn} (${rashi.nameHi} / ${rashi.western}) Rashi Fal, ruler ${rashi.ruler}, lucky day ${rashi.luckyDay} & auspicious guidance on sanatanone.in.`}
+  canonicalPath={`/panchang/${rashi.key}`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Panchang', path: '/panchang' },
+    { name: `${rashi.nameEn} (${rashi.nameHi})`, path: `/panchang/${rashi.key}` },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/panchang">Panchang</a> / {rashi.nameEn}</p>
+      <h1>{rashi.nameEn} ({rashi.nameHi}) — {rashi.western}</h1>
+      <p>{rashi.summaryEn}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-article article-spacer">
+        <span class="article-meta">{rashi.element} Element · {rashi.western}</span>
+        <h2>{rashi.nameEn} Rashi Key Details</h2>
+        <div class="table-wrap table-spacer">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {details.map(([label, value]) => (
+                <tr>
+                  <td>{label}</td>
+                  <td><strong>{value}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bilingual-meanings">
+          <p>
+            <strong>हिन्दी परिचय</strong>
+            {rashi.summaryHi}
+          </p>
+          <p>
+            <strong>Daily Horoscope in App</strong>
+            Install the free SanatanOne Android app for daily, weekly, and monthly {rashi.nameEn} Rashi Fal with Abhijit Muhurat and Rahukaal timings.
+          </p>
+        </div>
+      </div>
+
+      <aside class="inline-app-cta" aria-label="Download app for daily Rashi Fal">
+        <div class="inline-app-cta-body">
+          <img src="/assets/images/logo_om.webp" alt="" class="inline-app-cta-icon" width="44" height="44" loading="lazy" decoding="async" />
+          <div>
+            <h3>🔔 Daily {rashi.nameEn} Rashifal &amp; Muhurat Alerts (App Only)</h3>
+            <p>Save your Rashi once for daily predictions, Rahukaal &amp; Abhijit Muhurat offline — free inside SanatanOne.</p>
+          </div>
+        </div>
+        <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-primary btn-sm js-download-btn" rel="noopener noreferrer">Download Free APK</a>
+      </aside>
+
+      <h2 class="section-title section-heading-sm">Explore Other Rashis</h2>
+      <div class="rashi-grid">
+        {otherRashis.map((r) => (
+          <a href={`/panchang/${r.key}`} class="rashi-item">
+            <strong>{r.nameEn} ({r.nameHi})</strong>
+            <span>{r.western} · {r.element} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,19 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SHLOKAS } from '../data/content';
+import { SHLOKAS, APP_CONFIG } from '../data/content';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Selected Bhagavad Gita Shlokas',
+  itemListElement: SHLOKAS.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `Bhagavad Gita Chapter ${s.chapter}, Verse ${s.verse}`,
+    url: `${APP_CONFIG.siteUrl}/gita/${s.slug}`,
+  })),
+};
 ---
 
 <BaseLayout
-  title="Bhagavad Gita Shlokas with Hindi & English Meaning | sanatanone.in"
-  description="Read selected Shrimad Bhagavad Gita Sanskrit shlokas with transliteration, Hindi (हिन्दी) and English meanings. Bookmark and share verses in the free Sanatan Dharma Android app."
+  title="Bhagavad Gita Shlokas (Hindi & English) | sanatanone.in"
+  description="Read Bhagavad Gita Sanskrit shlokas with transliteration and clear Hindi & English meanings. Bookmark verses in the free SanatanOne app."
+  keywords="Bhagavad Gita Hindi, Shrimad Bhagavad Gita shlokas, Geeta Saar, Geeta Updesh, BG 2.47 meaning, Bhagavad Gita quotes in Hindi, Sanskrit shloka with meaning"
   canonicalPath="/gita"
+  alternateEnPath="/gita"
+  alternateHiPath="/hi/gita"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Bhagavad Gita', path: '/gita' },
+  ]}
+  schema={schema}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a> / Bhagavad Gita</p>
       <h1>Bhagavad Gita Shlokas</h1>
       <p>
-        Timeless Sanskrit shlokas with transliteration and clear Hindi and English meanings. Read daily, save bookmarks, and share on WhatsApp with the Sanatan Dharma app.
+        Timeless Sanskrit shlokas with transliteration and clear Hindi and English meanings. Read daily, save bookmarks, and share on WhatsApp with the SanatanOne app.
       </p>
     </div>
   </section>
@@ -23,7 +43,7 @@ import { SHLOKAS } from '../data/content';
       <div class="content-stack">
         {SHLOKAS.map((s) => (
           <article class="content-article">
-            <span class="article-meta">Chapter {s.chapter} · Verse {s.verse}</span>
+            <span class="article-meta">Chapter {s.chapter} · Verse {s.verse} · {s.chapterNameEn}</span>
             <p class="sanskrit-block">{s.sanskrit}</p>
             <p class="translit">{s.transliteration}</p>
             <div class="bilingual-meanings">
@@ -36,6 +56,9 @@ import { SHLOKAS } from '../data/content';
                 {s.meaningEn}
               </p>
             </div>
+            <p style="margin: 1rem 0 0;">
+              <a href={`/gita/${s.slug}`} class="feature-link">Read full shloka page →</a>
+            </p>
           </article>
         ))}
       </div>

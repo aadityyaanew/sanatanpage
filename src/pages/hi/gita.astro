@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SHLOKAS } from '../../data/content';
+---
+
+<BaseLayout
+  title="श्रीमद्भगवद्गीता के प्रमुख श्लोक हिन्दी अर्थ सहित | sanatanone.in"
+  description="श्रीमद्भगवद्गीता के प्रमुख संस्कृत श्लोक, सरल हिन्दी और अंग्रेजी अर्थ सहित पढ़ें। SanatanOne ऐप में श्लोक बुकमार्क और शेयर करें।"
+  canonicalPath="/hi/gita"
+  lang="hi-IN"
+  alternateEnPath="/gita"
+  alternateHiPath="/hi/gita"
+  breadcrumbs={[
+    { name: 'होम', path: '/hi' },
+    { name: 'भगवद्गीता', path: '/hi/gita' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/hi">होम</a> / भगवद्गीता</p>
+      <h1>श्रीमद्भगवद्गीता श्लोक</h1>
+      <p>संस्कृत श्लोक और सरल हिन्दी व अंग्रेजी अर्थ। रोज़ एक श्लोक पढ़ें और जीवन में मार्गदर्शन पाएं।</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-stack">
+        {SHLOKAS.map((s) => (
+          <article class="content-article">
+            <span class="article-meta">अध्याय {s.chapter} · श्लोक {s.verse} · {s.chapterNameHi}</span>
+            <p class="sanskrit-block">{s.sanskrit}</p>
+            <div class="bilingual-meanings">
+              <p>
+                <strong>हिन्दी अर्थ</strong>
+                {s.meaningHi}
+              </p>
+              <p>
+                <strong>English Meaning</strong>
+                {s.meaningEn}
+              </p>
+            </div>
+            <p style="margin: 1rem 0 0;">
+              <a href={`/gita/${s.slug}`} class="feature-link">पूरा श्लोक पेज देखें →</a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

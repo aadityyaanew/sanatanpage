@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEVOTIONAL_ITEMS, FESTIVALS, APP_CONFIG } from '../../data/content';
+
+export function getStaticPaths() {
+  return DEVOTIONAL_ITEMS.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const others = DEVOTIONAL_ITEMS.filter((i) => i.slug !== item.slug);
+const relatedFestival = FESTIVALS.find((f) => f.slug === item.relatedFestivalSlug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${item.titleEn} (${item.titleHi}) Lyrics & Meaning`,
+  description: item.meaningEn,
+  inLanguage: ['hi-IN', 'en-IN'],
+  author: { '@type': 'Organization', name: 'SanatanOne' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'SanatanOne',
+    url: APP_CONFIG.siteUrl,
+  },
+  mainEntityOfPage: `${APP_CONFIG.siteUrl}/aarti/${item.slug}`,
+};
+---
+
+<BaseLayout
+  title={`${item.titleEn} Lyrics & Meaning | sanatanone.in`}
+  description={`Read ${item.titleEn} (${item.titleHi}) lyrics in Devanagari with Hindi & English meaning. Dedicated to ${item.deity}.`}
+  canonicalPath={`/aarti/${item.slug}`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Aarti & Mantras', path: '/aarti' },
+    { name: item.titleEn, path: `/aarti/${item.slug}` },
+  ]}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/aarti">Aarti &amp; Mantras</a> / {item.titleEn}</p>
+      <h1>{item.titleEn} ({item.titleHi})</h1>
+      <p>{item.category} dedicated to {item.deity} — Devanagari lyrics and meaning.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="content-article" style="margin-bottom: 1.75rem;">
+        <span class="article-meta">{item.category} · {item.deity}</span>
+        <p class="sanskrit-block" style="font-size: 1.25rem;">{item.lyrics}</p>
+        <div class="bilingual-meanings">
+          <p>
+            <strong>हिन्दी अर्थ</strong>
+            {item.meaningHi}
+          </p>
+          <p>
+            <strong>English Meaning</strong>
+            {item.meaningEn}
+          </p>
+        </div>
+
+        {relatedFestival && (
+          <p style="margin: 1.25rem 0 0;">
+            Related festival:{' '}
+            <a href={`/festivals/${relatedFestival.slug}`} class="feature-link">
+              {relatedFestival.nameEn} ({relatedFestival.nameHi}) — {relatedFestival.date} →
+            </a>
+          </p>
+        )}
+      </article>
+
+      <aside class="inline-app-cta" aria-label="Download app for audio and offline lyrics">
+        <div class="inline-app-cta-body">
+          <img src="/assets/images/logo_om.webp" alt="" class="inline-app-cta-icon" width="44" height="44" loading="lazy" decoding="async" />
+          <div>
+            <h3>🎧 Listen to {item.titleEn} + 108 Japa Counter (App Only)</h3>
+            <p>Play devotional audio offline, track 108 chants &amp; read in Dark Mode — free inside the SanatanOne Android app.</p>
+          </div>
+        </div>
+        <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-primary btn-sm js-download-btn" rel="noopener noreferrer">Download Free APK</a>
+      </aside>
+
+      <h2 class="section-title section-heading-sm">More Aarti, Mantras &amp; Bhajans</h2>
+      <div class="content-links-grid content-links-grid--wide">
+        {others.map((o) => (
+          <a href={`/aarti/${o.slug}`} class="content-link-card">
+            <div class="content-link-body">
+              <span class="content-link-title">{o.titleEn} ({o.titleHi})</span>
+              <span class="content-link-subtitle">{o.category} · {o.deity}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

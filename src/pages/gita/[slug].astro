@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SHLOKAS, APP_CONFIG } from '../../data/content';
+
+export function getStaticPaths() {
+  return SHLOKAS.map((shloka) => ({
+    params: { slug: shloka.slug },
+    props: { shloka },
+  }));
+}
+
+const { shloka } = Astro.props;
+const others = SHLOKAS.filter((s) => s.slug !== shloka.slug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `Bhagavad Gita Chapter ${shloka.chapter} Verse ${shloka.verse} Meaning in Hindi & English`,
+  description: shloka.meaningEn,
+  inLanguage: ['sa', 'hi-IN', 'en-IN'],
+  author: { '@type': 'Organization', name: 'SanatanOne' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'SanatanOne',
+    url: APP_CONFIG.siteUrl,
+  },
+  mainEntityOfPage: `${APP_CONFIG.siteUrl}/gita/${shloka.slug}`,
+};
+---
+
+<BaseLayout
+  title={`Bhagavad Gita ${shloka.chapter}.${shloka.verse} Meaning in Hindi & English | sanatanone.in`}
+  description={`Read Shrimad Bhagavad Gita Chapter ${shloka.chapter}, Verse ${shloka.verse} (${shloka.chapterNameEn}) with Sanskrit text, transliteration, Hindi (हिन्दी), and English meaning.`}
+  canonicalPath={`/gita/${shloka.slug}`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Bhagavad Gita', path: '/gita' },
+    { name: `Chapter ${shloka.chapter}, Verse ${shloka.verse}`, path: `/gita/${shloka.slug}` },
+  ]}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/gita">Bhagavad Gita</a> / BG {shloka.chapter}.{shloka.verse}</p>
+      <h1>Bhagavad Gita {shloka.chapter}.{shloka.verse} — {shloka.chapterNameEn}</h1>
+      <p>अध्याय {shloka.chapter} ({shloka.chapterNameHi}), श्लोक {shloka.verse} — Sanskrit verse, transliteration, and bilingual meaning.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="content-article" style="margin-bottom: 1.75rem;">
+        <span class="article-meta">BG {shloka.chapter}.{shloka.verse} · {shloka.chapterNameEn}</span>
+        <p class="sanskrit-block" style="font-size: 1.35rem;">{shloka.sanskrit}</p>
+        <p class="translit">{shloka.transliteration}</p>
+        <div class="bilingual-meanings">
+          <p>
+            <strong>हिन्दी अर्थ</strong>
+            {shloka.meaningHi}
+          </p>
+          <p>
+            <strong>English Meaning</strong>
+            {shloka.meaningEn}
+          </p>
+        </div>
+      </article>
+
+      <aside class="inline-app-cta" aria-label="Download app for Bhagavad Gita">
+        <div class="inline-app-cta-body">
+          <img src="/assets/images/logo_om.webp" alt="" class="inline-app-cta-icon" width="44" height="44" loading="lazy" decoding="async" />
+          <div>
+            <h3>📖 Unlock All 18 Chapters (700 Shlokas) — App Only</h3>
+            <p>Daily Shloka notification, offline reading, bookmarks &amp; 1-tap WhatsApp share — free inside SanatanOne.</p>
+          </div>
+        </div>
+        <a href={APP_CONFIG.fallbackApkUrl} class="btn btn-primary btn-sm js-download-btn" rel="noopener noreferrer">Download Free APK</a>
+      </aside>
+
+      <h2 class="section-title section-heading-sm">More Shlokas</h2>
+      <div class="content-links-grid content-links-grid--wide">
+        {others.map((s) => (
+          <a href={`/gita/${s.slug}`} class="content-link-card">
+            <div class="content-link-body">
+              <span class="content-link-title">BG {s.chapter}.{s.verse} — {s.chapterNameEn}</span>
+              <span class="content-link-subtitle">{s.meaningEn.slice(0, 88)}…</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
